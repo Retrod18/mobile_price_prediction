@@ -1,0 +1,8 @@
+{
+  "phones": 819,
+  "brands": 17,
+  "families": 591,
+  "r2": 0.884,
+  "mean_abs_error": 95.8,
+  "median_abs_error": 64.9
+}

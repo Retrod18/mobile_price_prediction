@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Price: live dashboard</title>
+<meta name="description" content="Pick a brand and set the specs. A gradient boosting model estimates what the phone would launch at.">
+<meta name="theme-color" content="#0e0e12">
+<meta property="og:title" content="Mobile Price">
+<meta property="og:description" content="Pick a brand and set the specs. A gradient boosting model estimates what the phone would launch at.">
+<meta property="og:image" content="https://retrod18.github.io/mobile_price_prediction/hero.jpg">
+<link rel="canonical" href="https://retrod18.github.io/mobile_price_prediction/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg color='%23c8f04f'%3E%3Crect x='9' y='3' width='14' height='26' rx='3.5' fill='none' stroke='currentColor' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='24.5' r='1.6' fill='currentColor'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="home" href="#top" aria-label="Mobile Price, back to top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="24.5" r="1.6" fill="currentColor"/></svg><span>Mobile Price</span></a><a href="#dash">Dashboard</a><a href="#how">How it works</a><a href="https://github.com/Retrod18/mobile_price_prediction">Code ↗</a></header>
+<section class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas>
+<div class="hero-copy"><h1>Mobile Price</h1><p>Pick a brand and set the specs. A gradient boosting model estimates what the phone would launch at.</p><div class="acts"><a class="btn btn-solid" href="#dash">Open the dashboard</a></div></div></section>
+<noscript><p>The dashboard needs JavaScript. The code is at <a href="https://github.com/Retrod18/mobile_price_prediction">https://github.com/Retrod18/mobile_price_prediction</a>.</p></noscript>
+<main class="dash" id="dash"><div class="dash-head"><h2>Price a phone</h2><p>Start from a real phone, or build one that does not exist yet.</p></div>
+<div class="grid">
+<section class="panel c4"><h3>The phone</h3><div class="field"><label for="like">Start from a real phone</label><input type="search" id="like" list="phones" autocomplete="off" placeholder="Galaxy S24"><datalist id="phones"></datalist></div><div class="field"><label for="brand">Brand</label><select id="brand"></select></div><div id="controls"></div></section>
+<div class="col c8"><section class="panel" aria-live="polite"><h3>Estimated launch price</h3><p class="big num" id="price"></p><p id="actual" class="hint"></p><dl class="facts" id="fx"></dl></section>
+<section class="panel"><h3>What one change does</h3><p>It follows past prices, so a spec common on cheaper phones, like a big selfie camera, can lower the estimate.</p><ul id="up"></ul></section>
+<section class="panel"><h3>Closest real phones</h3><p>Click one to load it.</p><div class="scroll"><table id="near"></table></div></section></div>
+<section class="panel"><h3>Typical price by brand</h3><p>Middle launch price of each brand's phones in the data.</p><ul id="brands"></ul></section>
+</div></main>
+<section class="notes" id="how"><h2>How it works</h2><div><h3>What runs here</h3><p>A gradient boosting model trained with scikit-learn: 100 small decision trees, evaluated in your browser.</p></div><div><h3>How far to trust it</h3><p><span id="score"></span></p></div><div><h3>Currencies</h3><p>Local prices use fixed exchange rates, so treat them as a guide. Real prices also include local tax.</p></div></section>
+<section class="run"><div><h2>Run it yourself</h2><p>train.py rebuilds the model from the raw data.</p><a class="btn btn-ghost" href="https://github.com/Retrod18/mobile_price_prediction">See the code ↗</a></div><pre tabindex="0" aria-label="Commands to run the project"><code>git clone https://github.com/Retrod18/mobile_price_prediction
+cd mobile_price_prediction
+pip install -r requirements.txt
+python train.py
+streamlit run app.py</code></pre></section>
+<footer><strong>Mobile Price</strong><span>Built by <a href="https://retrod18.github.io/portfolio/">Dhruv Sharma</a></span><a href="https://github.com/Retrod18/mobile_price_prediction">Code on GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
